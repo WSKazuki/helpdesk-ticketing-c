@@ -1,0 +1,18 @@
+ID: 0
+User: haytam
+Title: 12312
+Description: 123123
+Priority: 1
+Status: Open
+Assigned Agent: Unassigned
+Date Created: 2025-07-08
+-------------------------
+ID: 1
+User: haytam
+Title: ailfjkl
+Description: lknfalk
+Priority: 2
+Status: Open
+Assigned Agent: NICCOLO
+Date Created: 2025-07-08
+-------------------------

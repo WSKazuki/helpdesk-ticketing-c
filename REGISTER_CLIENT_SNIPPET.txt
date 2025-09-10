@@ -1,0 +1,17 @@
+/* === Client-side menu entry to register a new user ===
+Call this before LOGIN, from your main menu.
+*/
+void do_register(int sock) {
+    char u[64], p[128], role[32], buf[512];
+    printf("Choose a username (3-32 chars): ");
+    scanf("%63s", u);
+    printf("Choose a password (6-64 chars): ");
+    scanf("%127s", p);
+    printf("Role (client/agent/admin): ");
+    scanf("%31s", role);
+    snprintf(buf, sizeof(buf), "REGISTER %s %s %s\n", u, p, role);
+    send(sock, buf, strlen(buf), 0);
+    int n = recv(sock, buf, sizeof(buf)-1, 0);
+    if (n > 0) { buf[n] = 0; printf("%s", buf); }
+    else puts("No response from server.");
+}

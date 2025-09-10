@@ -1,0 +1,23 @@
+/* === REGISTER command handler (paste into your server command loop) ===
+Expected message from client:
+    "REGISTER <username> <password> <role>\n"
+Roles allowed: client | agent | admin
+*/
+else if (strncmp(buffer, "REGISTER ", 9) == 0) {
+    char u[64], p[128], role[32];
+    if (sscanf(buffer + 9, "%63s %127s %31s", u, p, role) == 3) {
+        char err[128] = {0};
+        int rc = auth_register_user(u, p, role, err, sizeof(err));
+        if (rc == 0) {
+            const char* ok = "OK Registered.\n";
+            send(new_socket, ok, strlen(ok), 0);
+        } else {
+            char msg[200];
+            snprintf(msg, sizeof(msg), "ERR %s\n", err[0] ? err : "Registration failed.");
+            send(new_socket, msg, strlen(msg), 0);
+        }
+    } else {
+        const char* bad = "ERR Usage: REGISTER <username> <password> <role>\n";
+        send(new_socket, bad, strlen(bad), 0);
+    }
+}
